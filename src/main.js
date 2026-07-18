@@ -63,7 +63,10 @@ function bootstrap() {
     if (process.platform !== "darwin") app.quit();
   });
 
-  ipcMain.on("scan-done", (_event, payload) => notifyScanDone(payload));
+  ipcMain.on("scan-done", (_event, payload) => {
+    console.log("[safeship] scan-done recebido:", JSON.stringify(payload));
+    notifyScanDone(payload);
+  });
 }
 
 function registerProtocol() {
@@ -164,7 +167,9 @@ function notifyScanDone(payload = {}) {
     silent: false,
   });
   notification.on("click", () => focusWindow());
+  notification.on("show", () => console.log("[safeship] notificação exibida"));
   notification.show();
+  console.log(`[safeship] Notification.show() chamado (nota ${grade})`);
 }
 
 function newScan() {
