@@ -1,0 +1,53 @@
+appId: space.safeship.desktop
+productName: SafeShip
+copyright: © 2026 SafeShip
+
+directories:
+  buildResources: build
+  output: dist
+
+files:
+  - src/**/*
+  - build/icon.png
+  - package.json
+
+# Register the safeship:// deep-link scheme with macOS.
+protocols:
+  - name: SafeShip
+    schemes:
+      - safeship
+
+mac:
+  category: public.app-category.developer-tools
+  icon: build/icon.icns
+  target:
+    - target: dmg
+      arch:
+        - arm64
+        - x64
+  hardenedRuntime: true
+  gatekeeperAssess: false
+  entitlements: build/entitlements.mac.plist
+  entitlementsInherit: build/entitlements.mac.plist
+  # Notarization runs when Apple credentials are present in the environment
+  # (see README). teamId comes from APPLE_TEAM_ID.
+  notarize: true
+
+dmg:
+  title: SafeShip ${version}
+  icon: build/icon.icns
+  contents:
+    - x: 140
+      y: 200
+      type: file
+    - x: 400
+      y: 200
+      type: link
+      path: /Applications
+
+# Auto-update source. Releases are published to this GitHub repo; the app
+# checks it on launch via electron-updater.
+publish:
+  provider: github
+  owner: pietrogmedeiros
+  repo: shipsafe-desktop

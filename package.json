@@ -1,0 +1,29 @@
+{
+  "name": "shipsafe-desktop",
+  "productName": "SafeShip",
+  "version": "1.0.0",
+  "description": "SafeShip para Mac — cliente nativo do SaaS de segurança (safeship.space).",
+  "author": "Pietro Medeiros <pietrogoncalvesmedeiros@gmail.com>",
+  "license": "UNLICENSED",
+  "private": true,
+  "main": "src/main.js",
+  "scripts": {
+    "start": "electron .",
+    "icon": "node scripts/make-icon.mjs",
+    "pack": "npm run icon && electron-builder --mac --dir",
+    "dist": "npm run icon && electron-builder --mac",
+    "publish": "npm run icon && electron-builder --mac --publish always"
+  },
+  "build": {
+    "extends": null,
+    "$comment": "A config real vive em electron-builder.yml"
+  },
+  "devDependencies": {
+    "electron": "^43.1.1",
+    "electron-builder": "^26.15.3",
+    "sharp": "^0.35.3"
+  },
+  "dependencies": {
+    "electron-updater": "^6.8.9"
+  }
+}
