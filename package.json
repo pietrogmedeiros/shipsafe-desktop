@@ -14,10 +14,6 @@
     "dist": "npm run icon && electron-builder --mac",
     "publish": "npm run icon && electron-builder --mac --publish always"
   },
-  "build": {
-    "extends": null,
-    "$comment": "A config real vive em electron-builder.yml"
-  },
   "devDependencies": {
     "electron": "^43.1.1",
     "electron-builder": "^26.15.3",

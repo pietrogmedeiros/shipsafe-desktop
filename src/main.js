@@ -87,7 +87,11 @@ function createWindow() {
     minWidth: 940,
     minHeight: 640,
     backgroundColor: "#0d0f13", // matches the SafeShip dark theme — no white flash
-    titleBarStyle: "hiddenInset",
+    // Standard macOS title bar: safeship.space isn't built for an overlaid
+    // title bar, so a hidden/inset one made the traffic lights collide with the
+    // page header and pushed the content up. The default bar reserves its own
+    // space and keeps the web layout intact.
+    titleBarStyle: "default",
     title: "SafeShip",
     icon: path.join(__dirname, "..", "build", "icon.png"),
     webPreferences: {
